@@ -1,0 +1,78 @@
+services:
+  # =============================================
+  # Luanti - Serveur de jeu (anciennement Minetest)
+  # =============================================
+  luanti:
+    build: .
+    container_name: luanti
+    ports:
+      - "30000:30000/udp"       # Port jeu UDP - accessible depuis l'exterieur
+      # TCP 30000 (metrics) : PAS publie, accessible uniquement en interne Docker
+    volumes:
+      - ./minetest/minetest.conf:/etc/minetest/minetest.conf:ro  # Config read-only
+      - luanti_data:/var/lib/minetest                             # Donnees persistantes (monde)
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+  # =============================================
+  # Prometheus - Collecte des metriques
+  # =============================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"             # Interface web Prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - monitoring
+    depends_on:
+      - luanti
+    restart: unless-stopped
+
+  # =============================================
+  # Grafana - Visualisation des metriques
+  # =============================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"             # Interface web Grafana
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro       # Auto-config datasource + dashboards
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro       # Fichiers JSON dashboards
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - monitoring
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # =============================================
+  # Nginx - Landing page
+  # =============================================
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-landing
+    ports:
+      - "8888:80"               # Landing page accessible sur http://localhost:8888
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+      - ./web/luanti-server-banner.png:/usr/share/nginx/html/luanti-server-banner.png:ro
+    networks:
+      - monitoring
+    restart: unless-stopped
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  luanti_data:
+  prometheus_data:
+  grafana_data:

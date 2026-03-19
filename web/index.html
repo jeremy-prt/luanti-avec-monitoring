@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luanti Docker Server</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #1C1C1C; color: #fff; font-family: 'Inter', sans-serif; }
+    .mono { font-family: 'DM Mono', monospace; }
+    .text-muted { color: rgba(255,255,255,0.5); }
+    .text-soft { color: rgba(255,255,255,0.7); }
+    .border-subtle { border-color: rgba(255,255,255,0.15); }
+    .border-subtle-hover:hover { border-color: rgba(255,255,255,0.4); }
+    a { color: #fff; text-decoration: none; }
+    .link-arrow::after { content: ' \2197'; }
+    .hero-title { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+    .section-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.4); }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .row:hover { border-color: rgba(255,255,255,0.4); }
+    .step-num { font-family: 'DM Mono', monospace; color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 2rem;">
+
+    <!-- Header -->
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 4rem;">
+      <span class="mono" style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">luanti-server</span>
+      <div style="display: flex; gap: 2rem;">
+        <a href="http://localhost:3000" target="_blank" class="mono" style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">Grafana</a>
+        <a href="http://localhost:9090" target="_blank" class="mono" style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">Prometheus</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div style="padding-bottom: 6rem;">
+      <h1 class="hero-title">Luanti<br>Docker Server</h1>
+      <p style="margin-top: 1.5rem; max-width: 500px; color: rgba(255,255,255,0.6); line-height: 1.7;">
+        Serveur de jeu Luanti dockerise avec monitoring Prometheus et Grafana. Mode creatif, inventaire illimite.
+      </p>
+      <p class="mono" style="margin-top: 1.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.3);">TP7 — DOCKER DEVOPS MBA 2025-2027</p>
+    </div>
+
+    <!-- Image IA -->
+    <div style="padding-bottom: 4rem;">
+      <img src="luanti-server-banner.png"
+           alt="Luanti serveur de Jeremy - image generee par IA"
+           style="width: 100%; border-radius: 4px; display: block;">
+    </div>
+
+    <!-- Infos serveur -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 4rem;">
+      <div>
+        <p class="section-label" style="margin-bottom: 2rem;">Informations serveur</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div>
+            <p class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">HOSTNAME</p>
+            <p style="margin-top: 0.3rem;">localhost</p>
+          </div>
+          <div>
+            <p class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">PORT UDP</p>
+            <p style="margin-top: 0.3rem;">30000</p>
+          </div>
+          <div>
+            <p class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">SERVEUR</p>
+            <p style="margin-top: 0.3rem;">Luanti Docker MBA</p>
+          </div>
+          <div>
+            <p class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.4);">GAME</p>
+            <p style="margin-top: 0.3rem;">Minetest Game</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom: 2rem;">A propos du game</p>
+        <p style="color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 0.95rem;">
+          Minetest Game c'est le jeu de base de Luanti. Un sandbox open-source type Minecraft ou on mine, on craft et on build. Le serveur est en mode creatif.
+        </p>
+      </div>
+    </div>
+
+    <!-- How to join -->
+    <div style="padding-bottom: 4rem;">
+      <p class="section-label" style="margin-bottom: 1.5rem;">Comment rejoindre</p>
+      <div class="row">
+        <div style="display: flex; align-items: center; gap: 2rem;">
+          <span class="step-num">01</span>
+          <span>Telecharger Luanti sur <a href="https://www.luanti.org/downloads/" target="_blank" style="border-bottom: 1px solid rgba(255,255,255,0.3);">luanti.org/downloads</a></span>
+        </div>
+      </div>
+      <div class="row">
+        <div style="display: flex; align-items: center; gap: 2rem;">
+          <span class="step-num">02</span>
+          <span>Ouvrir le client, cliquer "Joindre", entrer <span class="mono" style="font-size: 0.9rem;">localhost:30000</span></span>
+        </div>
+      </div>
+      <div class="row">
+        <div style="display: flex; align-items: center; gap: 2rem;">
+          <span class="step-num">03</span>
+          <span>Choisir un pseudo et se connecter</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monitoring -->
+    <div style="padding-bottom: 6rem;">
+      <p class="section-label" style="margin-bottom: 1.5rem;">Monitoring</p>
+      <a href="http://localhost:3000" target="_blank">
+        <div class="row">
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <span class="mono" style="font-size: 0.85rem; color: rgba(255,255,255,0.4);">localhost:3000</span>
+            <span>Grafana — Dashboards et metriques</span>
+          </div>
+          <span class="link-arrow" style="color: rgba(255,255,255,0.4);"></span>
+        </div>
+      </a>
+      <a href="http://localhost:9090" target="_blank">
+        <div class="row">
+          <div style="display: flex; align-items: center; gap: 2rem;">
+            <span class="mono" style="font-size: 0.85rem; color: rgba(255,255,255,0.4);">localhost:9090</span>
+            <span>Prometheus — Collecte des metriques</span>
+          </div>
+          <span class="link-arrow" style="color: rgba(255,255,255,0.4);"></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between;">
+      <span class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.3);">DOCKER COMPOSE — 4 SERVICES</span>
+      <span class="mono" style="font-size: 0.75rem; color: rgba(255,255,255,0.3);">LUANTI + PROMETHEUS + GRAFANA + NGINX</span>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Configuration Prometheus
+global:
+  scrape_interval: 5s       # Frequence de collecte des metriques
+  evaluation_interval: 5s   # Frequence d'evaluation des regles
+
+scrape_configs:
+  - job_name: "luanti"
+    # Prometheus appelle http://luanti:30000/metrics toutes les 5s
+    # "luanti" est resolu par le DNS interne Docker (nom du service dans docker-compose)
+    static_configs:
+      - targets: ["luanti:30000"]
